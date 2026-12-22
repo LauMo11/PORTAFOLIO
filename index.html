@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laura Montoya · Desarrollo web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercana, juguetona y segura; una dev que enseña.
+   IDEA: un escritorio de computador retro: cada trabajo vive en su propia ventana.
+   PICTURE: ventanas apiladas con pantallazos reales, calcomanías torcidas y destellos sobre una cuadrícula oscura.
+   COLOUR and TYPE: fondo carbón con cuadrícula; morado dominante, lila de apoyo, rosado de acento; Poppins 800 y Poppins.
+   LAYOUT: portada en dos columnas, bloques de servicios con sombra dura, trabajos en ventanas, proceso, sobre mí y contacto. */
+:root{color-scheme:dark;--bg:#19171f;--grid:#ffffff14;--ink:#f6f2ff;--soft:#c9c0dd;--mo:#8b3dff;--li:#c9a8ff;--ro:#ff5fb8;--win:#f6f2ff;--dark:#141218}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:36px 36px}
+h1,h2,h3{font-weight:800;line-height:1.06;text-wrap:balance;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:19px}p{margin:0}
+.band{padding:clamp(48px,7vw,100px) max(5vw,16px);position:relative}.wrap{max-width:1180px;margin:0 auto;position:relative}
+.lead{color:var(--soft);font-size:17px;max-width:60ch;margin-top:12px}
+.hl{color:var(--li)}.pk{color:var(--ro)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;font:600 16px Poppins,sans-serif;text-decoration:none;border:2px solid var(--ink);cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+a:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--ro);outline-offset:3px}
+.spark{position:absolute;color:#ffffff55;font-size:20px;pointer-events:none;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25;transform:scale(.7)}}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:#19171fee;backdrop-filter:blur(6px);border-bottom:1px solid #ffffff1f}
+.top .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px);max-width:none}
+.logo{font-weight:800;font-size:22px;color:var(--li);text-decoration:none;letter-spacing:-.03em}
+.logo span{color:var(--ro)}
+.nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center}
+.nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:6px 0}
+.nav a:hover{color:var(--li)}
+.nav .go{border:2px solid var(--ink);padding:6px 14px;box-shadow:3px 3px 0 var(--ink)}
+@media(max-width:600px){.top{position:static}.nav .go{display:none}.nav{gap:4px 16px}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#inicio">laura<span>.</span>dev</a>
+  <nav class="nav"><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#sobre-mi">Sobre mí</a><a class="go" href="#contacto">Cotizar</a></nav>
+</div></header>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,64px)}
+.hero .lead{font-size:18px;margin-top:20px}
+.chk{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+.chk li{display:grid;grid-template-columns:22px 1fr;gap:10px;line-height:1.4}
+.chk b{display:block}.chk span{color:var(--soft);font-size:15px}
+.chk i{width:18px;height:18px;margin-top:3px;background:var(--mo);border:2px solid var(--li)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.b-mo{background:var(--mo);color:#fff}.b-ln{background:transparent;color:var(--ink)}
+.stack{position:relative;aspect-ratio:1.18;max-width:600px;width:100%;justify-self:center}
+.win{background:var(--win);border:2px solid var(--win);box-shadow:6px 6px 0 var(--ink),6px 6px 0 2px var(--dark);display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px 6px 12px;color:#141218;font-size:13px;font-weight:600}
+.ctl{display:flex;gap:5px;flex:none}.ctl i{width:20px;height:20px;border:1.5px solid #141218;display:grid;place-items:center;font-style:normal;font-size:12px;line-height:1}
+.win img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;background:#000}
+.stack .win{position:absolute;width:72%}
+.stack .w1{left:0;top:4%}.stack .w2{right:0;top:28%}.stack .w3{left:14%;bottom:0;width:56%}
+.stack .w1 .pic,.stack .w2 .pic,.stack .w3 .pic{aspect-ratio:16/10;overflow:hidden}
+.stick{position:absolute;z-index:3;font-weight:800;font-size:15px;line-height:1.1;padding:10px 14px;border:2px solid #141218;color:#141218;text-align:center;box-shadow:3px 3px 0 #141218}
+.s1{background:var(--ro);top:-4%;right:8%;transform:rotate(9deg)}
+.s2{background:var(--li);bottom:6%;right:-2%;transform:rotate(-7deg)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.stack{max-width:520px}}
+</style>
+<section class="band hero" id="inicio">
+  <span class="spark" style="top:12%;left:46%" aria-hidden="true">✻</span><span class="spark" style="top:70%;left:3%;animation-delay:1s" aria-hidden="true">✻</span><span class="spark" style="top:8%;right:6%;animation-delay:2s" aria-hidden="true">✻</span>
+  <div class="wrap">
+  <div>
+    <h1>Páginas web que hacen ver <span class="hl">serio</span> a tu negocio</h1>
+    <p class="lead">Soy Laura Montoya, desarrolladora web y docente. Diseño y programo páginas para negocios, fundaciones y eventos, listas para compartir por WhatsApp.</p>
+    <ul class="chk">
+      <li><i></i><div><b>Se ven perfectas en el celular</b><span>Rápidas, claras y fáciles de usar para tus clientes.</span></div></li>
+      <li><i></i><div><b>Tus clientes te escriben directo</b><span>Botón de WhatsApp en cada página.</span></div></li>
+      <li><i></i><div><b>Te explico todo sin enredos</b><span>Años enseñando programación me respaldan.</span></div></li>
+    </ul>
+    <div class="cta"><a class="btn b-mo" href="#contacto">Cotiza tu página</a><a class="btn b-ln" href="#trabajos">Ver mis trabajos</a></div>
+  </div>
+  <div class="stack" aria-hidden="true">
+    <div class="stick s1">¡Agenda<br>abierta!</div>
+    <div class="win w1"><div class="bar">fundacion.html<span class="ctl"><i>–</i><i>+</i><i>×</i></span></div><div class="pic"><img src="fundacion.jpg" alt=""></div></div>
+    <div class="win w2"><div class="bar">mi-panel.html<span class="ctl"><i>–</i><i>+</i><i>×</i></span></div><div class="pic"><img src="panel.jpg" alt=""></div></div>
+    <div class="win w3"><div class="bar">invitacion-xv.html<span class="ctl"><i>–</i><i>+</i><i>×</i></span></div><div class="pic"><img src="xv.jpg" alt=""></div></div>
+    <div class="stick s2">HTML · CSS · JS</div>
+  </div>
+</div></section>
+
+<style>
+.tag{display:inline-block;background:var(--mo);color:#fff;font-size:14px;font-weight:600;padding:2px 12px;border-radius:999px;margin-bottom:14px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px;margin-top:40px}
+.svc article{color:#141218;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:24px;display:flex;flex-direction:column}
+.svc .ic{width:46px;height:46px;border:2px solid #141218;background:#ffffffaa;display:grid;place-items:center;margin-bottom:14px}
+.svc .ic svg{width:24px;height:24px}
+.svc p{margin-top:8px;color:#2b2537}
+.svc ul{margin:12px 0 0;padding-left:18px;font-size:15px;color:#2b2537}
+.price{margin-top:auto;padding-top:18px;font-size:15px;white-space:nowrap}
+.price b{font-size:26px;font-weight:800;margin-left:4px}
+.pnote{margin-top:26px;font-size:15px;color:var(--soft)}
+</style>
+<section class="band" id="servicios">
+  <span class="spark" style="top:20%;right:10%;animation-delay:.6s" aria-hidden="true">✻</span>
+  <div class="wrap">
+  <span class="tag">servicios.txt</span>
+  <h2>Lo que puedo hacer por ti</h2>
+  <p class="lead">Cada página se adapta al celular, carga rápido y lleva un botón directo a tu WhatsApp.</p>
+  <div class="svc" id="svc"></div>
+  <p class="pnote">Precios en pesos colombianos. El valor final depende de lo que necesites; el dominio y el hosting se pagan aparte. También ofrezco mantenimiento mensual desde $50.000.</p>
+</div></section>
+
+<style>
+.works{display:grid;gap:clamp(40px,6vw,72px);margin-top:44px}
+.work{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.work:nth-child(even) .win{order:2}
+.work .pic{aspect-ratio:16/10;overflow:hidden}
+.work .kind{display:inline-block;font-size:14px;font-weight:600;color:#141218;background:var(--li);padding:2px 12px;border-radius:999px}
+.work h3{font-size:clamp(24px,3vw,32px);margin-top:10px}
+.work p{color:var(--soft);margin-top:10px}
+.work ul{margin:14px 0 0;padding-left:18px;color:var(--soft)}
+.work .btn{margin-top:20px;background:var(--ro);color:#141218;min-height:44px;font-size:15px}
+@media(max-width:780px){.work{grid-template-columns:1fr}.work:nth-child(even) .win{order:0}}
+</style>
+<section class="band" id="trabajos">
+  <span class="spark" style="top:6%;left:40%;animation-delay:1.4s" aria-hidden="true">✻</span>
+  <div class="wrap">
+  <span class="tag">proyectos/</span>
+  <h2>Trabajos <span class="pk">recientes</span></h2>
+  <p class="lead">Proyectos reales, en línea y en uso.</p>
+  <div class="works" id="works"></div>
+</div></section>
+
+<style>
+.proc .box{border:2px solid var(--ink);background:var(--mo);box-shadow:8px 8px 0 var(--ink);padding:clamp(24px,4vw,48px)}
+.proc .lead{color:#efe6ff}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:22px;margin-top:30px;list-style:none;padding:0}
+.steps li{background:var(--bg);border:2px solid var(--ink);padding:18px}
+.steps h3{color:var(--li)}
+.steps p{margin-top:6px;color:var(--soft);font-size:15px}
+</style>
+<section class="band proc"><div class="wrap"><div class="box">
+  <h2>Así trabajamos</h2>
+  <p class="lead">Sin enredos técnicos: tú me cuentas qué necesitas y yo me encargo del resto.</p>
+  <ol class="steps" id="steps"></ol>
+</div></div></section>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,60px);align-items:start}
+.about p{color:var(--soft);margin-top:14px;font-size:16px;max-width:52ch}
+.ach{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.ach li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:var(--bg);padding:12px 16px}
+.ach .ib{width:44px;height:44px;display:grid;place-items:center;border:2px solid #141218;color:#141218}
+.ach .ib svg{width:24px;height:24px}
+.ach b{display:block;line-height:1.3}.ach span{color:var(--soft);font-size:14px;line-height:1.4;display:block}
+@media(max-width:780px){.about .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band about" id="sobre-mi"><div class="wrap">
+  <div>
+    <span class="tag">sobre-mi.md</span>
+    <h2>Hola, soy <span class="hl">Laura</span></h2>
+    <p>Técnica en sistemas, desarrolladora web y docente de programación. He enseñado a niños y jóvenes a crear videojuegos y aplicaciones web, y por eso sé explicar lo técnico con palabras sencillas.</p>
+    <p>Contigo trabajo igual: te muestro avances, escucho tus ideas y te entrego una página que entiendes y puedes usar.</p>
+  </div>
+  <ul class="ach" id="ach"></ul>
+</div></section>
+
+<style>
+.contact .box{border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:var(--bg);padding:clamp(24px,4vw,40px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px}
+.contact h2{font-size:clamp(26px,3.4vw,36px)}
+.contact .lead{margin-top:6px;font-size:16px}
+.ways{display:flex;flex-wrap:wrap;gap:16px}
+.cbtn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);color:#141218;text-decoration:none;font:700 16px Poppins,sans-serif;transition:transform .12s,box-shadow .12s}
+.cbtn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.cbtn svg{width:24px;height:24px;flex:none}
+.cbtn.wa{background:var(--ro)}.cbtn.ml{background:var(--li)}.cbtn.ig{background:var(--mo);color:#fff}
+@media(max-width:600px){.ways,.cbtn{width:100%}.cbtn{justify-content:center}}
+</style>
+<section class="band contact" id="contacto"><div class="wrap"><div class="box">
+  <div>
+    <h2>¿Hablamos de tu <span class="pk">página</span>?</h2>
+    <p class="lead">Escríbeme y te respondo con una propuesta, sin compromiso.</p>
+  </div>
+  <div class="ways">
+    <a class="cbtn wa" href="https://wa.me/573196452288?text=Hola%20Laura%2C%20me%20interesa%20una%20p%C3%A1gina%20web" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+    <a class="cbtn ml" href="mailto:lauramontoya110698@gmail.com?subject=Quiero%20una%20p%C3%A1gina%20web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Correo</a>
+    <a class="cbtn ig" href="https://www.instagram.com/laumo11/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+  </div>
+</div></div></section>
+
+<style>
+footer{padding:28px max(5vw,16px);text-align:center;color:var(--soft);font-size:14px;border-top:1px solid #ffffff1f}
+</style>
+<footer>Laura Fernanda Montoya Pérez · Desarrollo web · Colombia</footer>
+
+<script>
+{
+const ic={
+ shop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/></svg>',
+ heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>',
+ game:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="13.5" r="1"/></svg>'
+};
+const servicios=[
+ {i:'shop',bg:'#c9a8ff',t:'Landing page',d:'Una sola página con todo lo importante de tu negocio o emprendimiento, ideal para empezar a tener presencia en internet.',l:['Tus productos o servicios con fotos','Ubicación en el mapa y horarios','Botón directo a WhatsApp'],p:'$500.000'},
+ {i:'heart',bg:'#ff8fcf',t:'Sitio web completo',d:'Un sitio con varias secciones para empresas, fundaciones u organizaciones que necesitan mostrar más.',l:['Inicio, quiénes somos, servicios y contacto','Noticias, galería o blog','Donaciones, reservas o formularios'],p:'$1.500.000'},
+ {i:'star',bg:'#a978ff',t:'Invitaciones digitales',d:'Invitaciones web para XV años, bodas, bautizos y cumpleaños, que se envían por enlace.',l:['Diseño a la medida del evento','Música, cuenta regresiva y ubicación','Confirmación por WhatsApp'],p:'$120.000'},
+ {i:'game',bg:'#f6f2ff',t:'Recursos educativos',d:'Juegos y páginas interactivas para colegios, docentes y proyectos escolares.',l:['Juegos en Scratch y web','Material para clases y eventos','Acompañamiento a proyectos'],p:'$200.000'}
+];
+document.getElementById('svc').innerHTML=servicios.map(s=>`<article style="background:${s.bg}"><div class="ic">${ic[s.i]}</div><h3>${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="price">Desde <b>${s.p}</b></div></article>`).join('');
+
+const trabajos=[
+ {k:'Sitio institucional',t:'Fundación Plataformas',f:'fundacion',d:'Sitio institucional de una organización social del Eje Cafetero que trabaja por los derechos humanos y la salud. Lo diseñé, lo programé y hoy lo administro como webmaster.',l:['Historia, equipo, enfoques y redes de apoyo de la fundación','Sección de proyectos y revista digital','Noticias y comunicados actualizados','Página para donar y botones a WhatsApp y redes sociales'],url:'https://laumo11.github.io/WEB-FUNDACION-PLATAFORMAS/'},
+ {k:'Invitación digital',t:'Invitación de XV años',f:'xv',d:'Invitación web para una fiesta de quince años, con un estilo Y2K brillante en fucsia, azul y morado sobre fondo negro.',l:['Canción que suena al abrir la invitación','Cuenta regresiva hasta el día de la fiesta','Enlaces personalizados para unos 130 invitados','Confirmación de asistencia directo por WhatsApp','Álbum con retos para que los invitados suban sus fotos'],url:'https://laumo11.github.io/ANA-XV/'},
+ {k:'Aplicación web',t:'Mi Panel',f:'panel',d:'Panel personal que convierte un celular viejo en una pantalla útil, con estilo futurista en morado y pensado para verse a pantalla completa.',l:['Reloj y clima de tu ciudad en tiempo real','Partidos de fútbol en vivo, de hoy y próximos, con equipo favorito','Seguimiento de una suscripción y su fecha de renovación','Modo sin animaciones para celulares lentos'],url:'https://laumo11.github.io/MI-PANEL/'}
+];
+const fileName={fundacion:'fundacion.html',xv:'invitacion-xv.html',panel:'mi-panel.html'};
+document.getElementById('works').innerHTML=trabajos.map(w=>`<article class="work"><div class="win"><div class="bar">${fileName[w.f]}<span class="ctl"><i>–</i><i>+</i><i>×</i></span></div><div class="pic"><img src="${w.f}.jpg" alt="Pantallazo de ${w.t}" loading="lazy" width="1000" height="625"></div></div><div><span class="kind">${w.k}</span><h3>${w.t}</h3><p>${w.d}</p><ul>${w.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="${w.url}" target="_blank" rel="noopener">Ver el proyecto →</a></div></article>`).join('');
+
+const logros=[
+ {c:'#ff5fb8',t:'Finalista de los premios Edugrammy & Happiness',d:'Reconocimiento internacional por mi trabajo docente; la final es en España en 2027.',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>'},
+ {c:'#c9a8ff',t:'Webmaster de la Fundación Plataformas',d:'Creé su sitio web y hoy lo administro.',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'},
+ {c:'#a978ff',t:'Estudiante del ITM',d:'Diseño y Programación de Soluciones de Software como Servicio.',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>'},
+ {c:'#f6f2ff',t:'Fundadora de un club de programación escolar',d:'Videojuegos y apps web creados junto a estudiantes.',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7 3 12l5 5M16 7l5 5-5 5"/></svg>'}
+];
+document.getElementById('ach').innerHTML=logros.map(x=>`<li><div class="ib" style="background:${x.c}">${x.i}</div><div><b>${x.t}</b><span>${x.d}</span></div></li>`).join('');
+const pasos=[
+ {t:'Conversamos',d:'Me cuentas de tu negocio, qué quieres mostrar y a quién le quieres llegar.'},
+ {t:'Te muestro una propuesta',d:'Te envío un primer diseño para que veas cómo quedaría tu página.'},
+ {t:'Ajustamos juntos',d:'Cambiamos textos, fotos y colores hasta que quede como la imaginas.'},
+ {t:'Publicamos',d:'Tu página queda en línea con un enlace para compartir en redes y WhatsApp.'}
+];
+document.getElementById('steps').innerHTML=pasos.map(p=>`<li><h3>${p.t}</h3><p>${p.d}</p></li>`).join('');
+
+}
+</script>
+</body>
+</html>
